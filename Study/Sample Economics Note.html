@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1851727076812797"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <title>[Sample] Economics notes: compound interest and present value - Christmas Concierge</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/cursor.js" defer></script>
+</head>
+<body>
+
+<!-- STUDY NOTES TEMPLATE (Economics and Finance).
+     Inline formula:  $E = mc^2$
+     Formula on its own line: put it inside <div class="formula-scroll-container"><p>$$ ... $$</p></div>
+     Duplicate this file, replace the content, then add a row in /Study/Study.html and in /menu.html. -->
+
+<table width="560" border="0" cellspacing="0" cellpadding="0" align="center">
+<tr><td>
+
+    <span class="gray small">
+        <a href="/top.html">Top</a> &gt;
+        <a href="/Study/Study.html">Study &amp; Digressions</a> &gt;
+        <a href="/Study/Study.html#economics">Economics and Finance</a> &gt;
+        [Sample] Economics notes: compound interest and present value
+    </span>
+    <hr>
+
+    <b style="font-size:16px; color:#1A1A80">[Sample] Economics notes: compound interest and present value</b><br>
+    <span class="date">2026.12.05</span> &nbsp;
+    <span class="tag">Economics / Notes</span> &nbsp;
+    <span class="gray small">by Matteo Gandolfi</span>
+    <hr>
+
+    <table class="line" width="100%">
+        <tr><th width="90">Course</th><td class="todo">[Course name]</td></tr>
+        <tr><th>Topic</th><td>Time value of money</td></tr>
+        <tr><th>Level</th><td class="todo">[1st year / 2nd year / ...]</td></tr>
+    </table>
+
+    <h2>1. The idea</h2>
+    <p>
+        A euro today is worth more than a euro tomorrow, because today's euro can be invested.
+        With an annual rate $r$, a capital $C_0$ grows after $n$ years to:
+    </p>
+    <div class="formula-scroll-container"><p>$$ C_n = C_0\,(1 + r)^n $$</p></div>
+
+    <h2>2. Present value</h2>
+    <p>Reversing the formula gives the value today of a sum $C_n$ received in $n$ years:</p>
+    <div class="formula-scroll-container"><p>$$ PV = \frac{C_n}{(1 + r)^n}, \qquad NPV = \sum_{t=0}^{n} \frac{CF_t}{(1 + r)^t} $$</p></div>
+
+    <h2>3. Useful quantities</h2>
+    <table class="line" width="100%">
+        <tr><th width="140">Quantity</th><th>Formula</th></tr>
+        <tr><td>Rule of 72</td><td>doubling time $\approx 72 / (100\,r)$ years</td></tr>
+        <tr><td>Continuous compounding</td><td>$C(t) = C_0\,e^{rt}$</td></tr>
+        <tr><td>Real rate (Fisher)</td><td>$1 + r_{real} = \dfrac{1 + r}{1 + \pi}$</td></tr>
+    </table>
+
+    <h2>Digression</h2>
+    <p class="todo">[A side thought, an everyday example, a link to something you read...]</p>
+
+    <h2>Exercise</h2>
+    <table class="line" width="100%">
+        <tr><th width="90">Problem</th><td class="todo">[Write the problem here.]</td></tr>
+        <tr><th>Solution</th><td class="todo">[Write the solution here.]</td></tr>
+    </table>
+
+    <br>
+    <div align="center"><img src="/img/lights.gif" width="400" height="12" alt=""></div>
+    <p class="footer">
+        [ <a href="/Study/Study.html">Back</a> |
+        <a href="mailto:matteo.gandolfi.mail@gmail.com?subject=Study%20notes">Mail</a> |
+        <a href="/top.html">Top</a> ]<br>
+        Copyright &copy; Christmas Concierge / Matteo Gandolfi. All Rights Reserved.
+    </p>
+
+</td></tr>
+</table>
+
+</body>
+</html>
