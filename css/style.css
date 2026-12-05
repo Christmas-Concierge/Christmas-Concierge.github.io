@@ -9,6 +9,10 @@
 body {
     margin: 16px 20px;
     background-color: #FFF8EC;
+    /* soft ivory gradient: lighter at the top, a touch warmer at the bottom.
+       "fixed" keeps it the same on short and long pages. */
+    background-image: linear-gradient(to bottom, #FFFCF5 0%, #FFF8EC 45%, #F6E9D2 100%);
+    background-attachment: fixed;
     color: #333333;
     font-family: Verdana, "MS PGothic", Osaka, Arial, sans-serif;
     font-size: 12px;
@@ -104,9 +108,11 @@ body.spacer { margin: 0; background: #000014 url(/img/stars.gif); }
     font-size: 11px;
     font-weight: bold;
     color: #1A1A80;
-    padding: 3px 8px;
+    line-height: 1.3;
+    padding: 1px 8px;
     margin-bottom: 8px;
     border: 1px solid rgba(26, 26, 128, 0.35);
+    border-radius: 4px;
     background: linear-gradient(to bottom,
         rgba(255, 255, 255, 0.95) 0%,
         rgba(205, 216, 255, 0.85) 48%,
