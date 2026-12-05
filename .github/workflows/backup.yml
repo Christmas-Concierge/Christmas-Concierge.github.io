@@ -2,11 +2,11 @@ name: Backup file
 
 on:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 3 * * *"   # ogni giorno alle 03:17 UTC
   workflow_dispatch:
 
 jobs:
-  backup:
+  zip:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,3 +19,16 @@ jobs:
             !.git
           include-hidden-files: true
           retention-days: 90
+
+  copia-nella-repo-backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica la repo con tutta la cronologia
+        run: git clone --bare https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git repo
+
+      - name: Copia tutto in Christmas-Concierge-backup
+        run: |
+          cd repo
+          git push --force --prune \
+            https://${{ secrets.BACKUP_TOKEN }}@github.com/Christmas-Concierge/Christmas-Concierge-backup.git \
+            "+refs/heads/*:refs/heads/*" "+refs/tags/*:refs/tags/*"
