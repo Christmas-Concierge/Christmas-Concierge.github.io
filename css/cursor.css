@@ -1,0 +1,60 @@
+/* Christmas Concierge - cursor.css
+   Custom cursor for the whole site: the walking gingerbread man.
+   It is switched on by ONE line at the top of style.css:
+       @import url("/css/cursor.css");
+   To switch the cursor off, delete that line. The site's right-click menu and scrollbar
+   (cursor.js) switch off with it, and the browser's own come back. */
+
+/* Walking Gingerbread Man - https://www.cursors-4u.com/cursor/walking-gingerbread-man */
+@import url("https://cdn.cursors-4u.net/cursors/animated/gigerbread-man-405ed3aa-32.css");
+/* End www.Cursors-4U.com Code */
+
+/* tells cursor.js that the custom cursor is on */
+:root { --cc-cursor: on; }
+
+/* the page always fills the whole window, so short pages and the empty side frames get the cursor too */
+html { min-height: 100%; }
+
+/* every element takes the cursor from the page: text, links, buttons, forms, images, menu, scrollbar */
+body, body *, body *::before, body *::after { cursor: inherit !important; }
+
+/* no dragging of pictures and links */
+img, a { -webkit-user-drag: none; }
+
+/* ---------- the system scrollbars are hidden; cursor.js draws the site's own ---------- */
+html.cc-js, html.cc-js * { scrollbar-width: none; }
+html.cc-js::-webkit-scrollbar, html.cc-js *::-webkit-scrollbar { display: none; }
+html.cc-dragging, html.cc-dragging * { user-select: none; }
+
+.cc-track {
+    position: fixed; top: 0; right: 0; bottom: 0; width: 11px;
+    background: rgba(26, 26, 128, 0.06);
+    z-index: 2147483000;
+    display: none;
+}
+.cc-thumb {
+    position: absolute; left: 2px; right: 2px;
+    border-radius: 6px;
+    border: 1px solid rgba(26, 26, 128, 0.45);
+    background: linear-gradient(to right, #CDD8FF 0%, #8FA2EC 50%, #7689E0 100%);
+}
+body.menu .cc-track { background: rgba(204, 204, 255, 0.08); }
+body.menu .cc-thumb { border-color: rgba(204, 204, 255, 0.6); background: linear-gradient(to right, #5A66C8, #3A44A8); }
+
+/* ---------- the site's right-click menu (cursor.js) ---------- */
+.cc-menu {
+    position: fixed; display: none;
+    min-width: 150px; max-width: 220px;
+    padding: 3px 0;
+    background: #FFF8EC;
+    border: 1px solid rgba(26, 26, 128, 0.45);
+    box-shadow: 0 3px 10px rgba(0, 0, 20, 0.35);
+    font: 11px Verdana, Arial, sans-serif;
+    color: #1A1A80;
+    z-index: 2147483001;
+    text-align: left;
+}
+.cc-item { padding: 3px 12px; white-space: nowrap; }
+.cc-item:hover { background: #1A1A80; color: #FFFFFF; }
+.cc-line { height: 0; margin: 3px 6px; border-top: 1px solid #E0D2B8; }
+.cc-line:last-child { display: none; }

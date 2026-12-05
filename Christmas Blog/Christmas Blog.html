@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1851727076812797"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <title>Christmas Blog - Christmas Concierge</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/cursor.js" defer></script>
+</head>
+<body>
+
+<table width="560" border="0" cellspacing="0" cellpadding="0" align="center">
+<tr><td>
+
+    <h1><img src="/img/title_blog.gif" alt="Christmas Blog"></h1>
+    <p>Trips, Christmas markets, films and gift ideas. Newest first.</p>
+
+    <form onsubmit="return false;">
+        tag:
+        <select id="subject-select">
+            <option value="">All</option>
+        </select>
+        <input type="text" id="searchInput" size="26" placeholder="search...">
+        <button id="subject-search-btn" type="button">Filter</button>
+    </form>
+    <br>
+
+    <table class="line" width="100%">
+        <tr><th width="80">DATE</th><th>TITLE</th><th width="120">TAG</th></tr>
+
+        <!-- COPY THIS ROW FOR EVERY NEW POST (newest at the top) -->
+        <tr class="article" data-tags="Disneyland Paris, Travel">
+            <td><span class="date">2025.12.02</span></td>
+            <td>
+                <a href="/Christmas Blog/Christmas at Disneyland Paris.html">Christmas at Disneyland Paris</a>
+                <img src="/img/new.gif" width="34" alt="new">
+            </td>
+            <td><span class="tag">Disneyland Paris<br>Travel</span></td>
+        </tr>
+        <!-- END OF ROW -->
+
+    </table>
+    <p class="gray" id="no-results" style="display:none">No posts found.</p>
+
+    <br>
+    <div align="center"><img src="/img/lights.gif" width="400" height="12" alt=""></div>
+    <p class="footer">
+        [ <a href="/top.html">Top</a> ]<br>
+        Copyright &copy; Christmas Concierge / Matteo Gandolfi. All Rights Reserved.
+    </p>
+
+</td></tr>
+</table>
+
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const subjectSelect = document.getElementById('subject-select');
+    const articles = Array.from(document.querySelectorAll('.article'));
+
+    // build the tag list from the posts' data-tags
+    const tags = new Set();
+    articles.forEach(a => (a.dataset.tags || '').split(',').forEach(t => t.trim() && tags.add(t.trim())));
+    [...tags].sort().forEach(t => subjectSelect.add(new Option(t, t)));
+
+    function filter() {
+        const text = searchInput.value.toLowerCase();
+        const tag = subjectSelect.value.toLowerCase();
+        let shown = 0;
+        articles.forEach(a => {
+            const list = (a.dataset.tags || '').toLowerCase().split(',').map(t => t.trim());
+            const ok = a.textContent.toLowerCase().includes(text) && (tag === '' || list.includes(tag));
+            a.style.display = ok ? '' : 'none';
+            if (ok) shown++;
+        });
+        document.getElementById('no-results').style.display = shown ? 'none' : 'block';
+    }
+
+    document.getElementById('subject-search-btn').addEventListener('click', filter);
+    subjectSelect.addEventListener('change', filter);
+    searchInput.addEventListener('input', filter);
+</script>
+</body>
+</html>

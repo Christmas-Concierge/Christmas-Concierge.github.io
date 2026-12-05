@@ -1,0 +1,119 @@
+/* Christmas Concierge - style.css */
+/* Theme: "Avorio e cielo stellato" - ivory pages on a starry night */
+
+/* ===== CUSTOM CURSOR (gingerbread man) =====
+   To remove it, delete the next line. Everything about the cursor is in css/cursor.css.
+   The line must stay at the top of the file. */
+@import url("/css/cursor.css");
+
+body {
+    margin: 16px 20px;
+    background-color: #FFF8EC;
+    color: #333333;
+    font-family: Verdana, "MS PGothic", Osaka, Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+td, th, p, li, input, select, button {
+    font-family: Verdana, "MS PGothic", Osaka, Arial, sans-serif;
+    font-size: 12px;
+}
+
+a:link    { color: #0033CC; text-decoration: underline; }
+a:visited { color: #663399; text-decoration: underline; }
+a:hover   { color: #FF3366; }
+a:active  { color: #FF0000; }
+
+img { border: 0; }
+
+hr { border: 0; border-top: 1px solid #E0D2B8; height: 0; margin: 14px 0; }
+
+h1 { margin: 0 0 6px 0; }
+
+h2 {
+    font-size: 12px;
+    color: #FFFFFF;
+    background: #1A1A80;
+    margin: 20px 0 8px 0;
+    padding: 2px 6px;
+    letter-spacing: 1px;
+}
+
+p { margin: 0 0 10px 0; }
+
+small, .small { font-size: 10px; }
+
+.gray  { color: #8A7F6E; }
+.date  { color: #FF6600; font-family: "Courier New", monospace; }
+.tag   { color: #339966; font-size: 10px; }
+.cat   { color: #1A1A80; font-weight: bold; }
+.soon  { color: #A39A8A; font-size: 10px; }
+.todo  { color: #8A7F6E; font-style: italic; }
+.caption { font-size: 10px; color: #8A7F6E; }
+
+ul.dia { margin: 2px 0 8px 0; padding-left: 18px; }
+ul.dia li { list-style: square; }
+
+/* tables with thin warm lines */
+.line { border-collapse: collapse; }
+.line th {
+    background: #F4EBDA;
+    color: #1A1A80;
+    border: 1px solid #E0D2B8;
+    padding: 3px 6px;
+    text-align: left;
+    white-space: nowrap;
+}
+.line td { border: 1px solid #E0D2B8; padding: 3px 6px; vertical-align: top; }
+
+.pic { border: 1px solid #999999; }
+
+.footer { font-size: 10px; color: #8A7F6E; text-align: center; margin-top: 24px; }
+
+/* ---------- left menu frame (night) ---------- */
+
+body.menu {
+    margin: 10px 8px;
+    background: #000014 url(/img/stars.gif);
+    color: #CCCCFF;
+}
+body.menu a:link, body.menu a:visited { color: #FFFF00; text-decoration: none; }
+body.menu a:hover { color: #00FFFF; text-decoration: underline; }
+body.menu .head {
+    color: #00FFFF;
+    font-size: 10px;
+    letter-spacing: 2px;
+    border-bottom: 1px dotted #3366FF;
+    margin: 14px 0 6px 0;
+}
+body.menu .date { color: #FF9933; }
+
+/* ---------- empty side frames (main.html): same starry night as the menu ---------- */
+
+body.spacer { margin: 0; background: #000014 url(/img/stars.gif); }
+
+/* math */
+.formula-scroll-container { overflow-x: auto; margin: 16px 0; }
+.formula-scroll-container p { white-space: nowrap; text-align: center; margin: 0; }
+
+/* ---------- right column (top page) ---------- */
+
+/* glossy glass label for the right column headings */
+.rc-head {
+    font-size: 11px;
+    font-weight: bold;
+    color: #1A1A80;
+    padding: 3px 8px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(26, 26, 128, 0.35);
+    background: linear-gradient(to bottom,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(205, 216, 255, 0.85) 48%,
+        rgba(118, 142, 232, 0.70) 52%,
+        rgba(172, 192, 255, 0.80) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(26, 26, 128, 0.25);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.rc-rule { display: none; }
+.rc-body { font-size: 11px; margin-bottom: 22px; }
